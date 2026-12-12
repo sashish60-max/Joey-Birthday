@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy BawwWaaoDay — Joey's Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #d62323;
+      --red-deep: #a31313;
+      --red-soft: #fff2f2;
+      --cream: #fff9f8;
+      --white: #ffffff;
+      --ink: #241212;
+      --muted: #704e4e;
+      --border: #f3c4c4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: #b7141c;
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(255, 214, 153, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 86% 82%, rgba(255, 255, 255, 0.18) 0%, transparent 35%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.06) 0px,
+          rgba(255, 255, 255, 0.06) 18px,
+          rgba(120, 8, 14, 0.14) 18px,
+          rgba(120, 8, 14, 0.14) 36px
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff' fill-opacity='0.11'%3E%3Ccircle cx='24' cy='26' r='4'/%3E%3Ccircle cx='35' cy='20' r='4'/%3E%3Ccircle cx='46' cy='26' r='4'/%3E%3Cellipse cx='35' cy='36' rx='9' ry='7'/%3E%3Cpath d='M78 82c-3-3-8 0-6 4-4 1-5 6-1 8 4 2 8-1 8-4l14-8c3 3 8 1 8-4 1-4-4-7-7-4 1-4-4-7-7-4-2 2-1 5 1 6l-10 6z'/%3E%3C/g%3E%3C/svg%3E");
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 14px 28px;
+      overflow-x: hidden;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    /* Main Poster Sheet */
+    .poster {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 580px;
+      background: var(--white);
+      border-radius: 28px;
+      padding: 20px 24px 24px;
+      box-shadow:
+        0 0 0 6px rgba(255, 255, 255, 0.25),
+        0 26px 64px rgba(88, 7, 7, 0.42);
+      border: 3px solid var(--white);
+    }
+
+    .poster-inner {
+      border: 2.5px solid var(--red);
+      border-radius: 20px;
+      padding: 18px 20px 20px;
+      background: var(--white);
+    }
+
+    /* Header: Top-Left Sunglasses Joey resting paws on Happy BawwWaaoDay */
+    .hero-header {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 148px;
+      padding-left: 118px;
+      padding-bottom: 10px;
+    }
+
+    .joey-peek-wrap {
+      position: absolute;
+      left: -4px;
+      top: -42px;
+      width: 108px;
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(100, 12, 12, 0.22));
+      transition: transform 0.25s ease;
+    }
+
+    .joey-peek-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .header-copy {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .header-text-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .xmas-tree {
+      width: 72px;
+      height: auto;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 8px rgba(21, 90, 44, 0.18));
+      animation: treeFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes treeFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(1.5deg); }
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .happy-word {
+      margin-top: 8px;
+      font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--red);
+      letter-spacing: -0.01em;
+    }
+
+    /* BawwWaaoDay Banner directly under Joey's paws */
+    .title-banner {
+      position: relative;
+      z-index: 4;
+      background: var(--red);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 15px 16px 13px 116px;
+      text-align: center;
+      box-shadow: 0 10px 22px rgba(214, 35, 35, 0.28);
+    }
+
+    .baww-word {
+      font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(1.55rem, 5.2vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 0 rgba(130, 10, 10, 0.35);
+    }
+
+    .title-sub {
+      margin-top: 3px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+
+    /* Details Strip */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .detail-card {
+      position: relative;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+    }
+
+    .detail-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--red);
+    }
+
+    .detail-value {
+      margin-top: 2px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    /* Location Hover Popover */
+    .location-card {
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .location-card:hover,
+    .location-card:focus-within,
+    .location-card.open {
+      background: var(--red-soft);
+      border-color: var(--red);
+    }
+
+    .peek-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--red);
+      text-decoration: underline dotted;
+    }
+
+    .location-popover {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 12px);
+      width: min(370px, 84vw);
+      background: var(--white);
+      border: 2.5px solid var(--red);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 20px 44px rgba(72, 6, 6, 0.3);
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 40;
+    }
+
+    .location-card:hover .location-popover,
+    .location-card:focus-within .location-popover,
+    .location-card.open .location-popover {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red);
+    }
+
+    .popover-close {
+      display: none;
+      border: none;
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .popover-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .home-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      transition: transform 0.18s ease;
+      cursor: zoom-in;
+    }
+
+    .home-photo:hover {
+      transform: scale(1.04);
+      border-color: var(--red);
+    }
+
+    .home-zoom {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .home-zoom.active {
+      display: block;
+    }
+
+    .home-zoom img {
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--red);
+    }
+
+    /* Bottom RSVP Section: Buttons/Form Left, Reactive Joey Side Photo Right */
+    .rsvp-panel {
+      display: grid;
+      grid-template-columns: 1fr 185px;
+      gap: 16px;
+      align-items: center;
+      background: var(--red-soft);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+    }
+
+    .rsvp-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rsvp-heading {
+      font-family: "Fredoka", "Plus Jakarta Sans", sans-serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.22;
+    }
+
+    .dare-note {
+      display: inline-block;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--red);
+      vertical-align: middle;
+    }
+
+    .rsvp-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .btn-yes {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 0 8px 18px rgba(214, 35, 35, 0.3);
+    }
+
+    .btn-yes:hover {
+      background: var(--red-deep);
+      transform: translateY(-2px);
+    }
+
+    .btn-no {
+      background: var(--white);
+      color: var(--red);
+      border: 2px solid var(--border);
+    }
+
+    .btn-no:hover,
+    .btn-no.bark-active {
+      background: #ffe3e3;
+      border-color: var(--red);
+      cursor: not-allowed;
+    }
+
+    .status-line {
+      min-height: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    /* Inline Same-Page RSVP Form */
+    .rsvp-form {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      animation: slideIn 0.22s ease;
+    }
+
+    .rsvp-form.visible {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-pair {
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr;
+      gap: 8px;
+    }
+
+    .field {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--red);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-back {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      background: var(--white);
+      color: var(--red);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-back:hover {
+      background: #ffe3e3;
+      border-color: var(--red);
+    }
+
+    .btn-submit {
+      flex: 1;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--red);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(214, 35, 35, 0.25);
+    }
+
+    .btn-submit:hover {
+      background: var(--red-deep);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .confirmed-card {
+      display: none;
+      background: var(--white);
+      border: 2px solid var(--red);
+      border-radius: 14px;
+      padding: 12px;
+      color: var(--red-deep);
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.4;
+      animation: slideIn 0.22s ease;
+    }
+
+    .confirmed-card.visible {
+      display: block;
+    }
+
+    /* Side Reactive Joey Frame */
+    .joey-side-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.06;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid var(--red);
+      background: var(--white);
+      box-shadow: 0 10px 24px rgba(130, 12, 12, 0.16);
+    }
+
+    .joey-side-frame.barking {
+      animation: barkShake 0.36s ease;
+    }
+
+    @keyframes barkShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-5px) rotate(-2deg); }
+      50% { transform: translateX(5px) rotate(2deg); }
+      75% { transform: translateX(-3px) rotate(-1deg); }
+    }
+
+    .joey-side-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    .joey-side-img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .reaction-chip {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      right: 8px;
+      text-align: center;
+      background: rgba(214, 35, 35, 0.92);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(4px);
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 34px 10px 22px;
+      }
+
+      .poster {
+        padding: 14px;
+        border-radius: 22px;
+      }
+
+      .poster-inner {
+        padding: 14px 14px 16px;
+      }
+
+      .joey-peek-wrap {
+        width: 84px;
+        top: -34px;
+        left: -2px;
+      }
+
+      .header-top-row {
+        padding-left: 92px;
+        min-height: 112px;
+      }
+
+      .xmas-tree {
+        width: 52px;
+      }
+
+      .title-banner {
+        padding: 14px 12px 12px 92px;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .location-popover {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%) translateY(8px);
+      }
+
+      .location-card:hover .location-popover,
+      .location-card:focus-within .location-popover,
+      .location-card.open .location-popover {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .popover-close {
+        display: inline-block;
+      }
+
+      .rsvp-panel {
+        grid-template-columns: 1fr 126px;
+        gap: 10px;
+        padding: 11px;
+      }
+
+      .rsvp-buttons {
+        gap: 7px;
+      }
+
+      .btn {
+        padding: 11px 10px;
+        font-size: 0.92rem;
+      }
+
+      .form-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+  <audio id="bark-audio" src="assets/bark.mp3" preload="auto"></audio>
+
+  <main class="poster">
+    <div class="poster-inner">
+      <!-- TOP HEADER: Sunglasses Joey top-left, paws resting on BawwWaaoDay -->
+      <header class="hero-header">
+        <div class="joey-peek-wrap" aria-hidden="true">
+          <img src="assets/joey-sunglasses-sticker.png" alt="Joey wearing sunglasses" />
+        </div>
+
+        <div class="header-top-row">
+          <div class="header-copy">
+            <div class="header-text-stack">
+              <span class="tag-pill">🎄 Joey's Birthday</span>
+              <div class="happy-word">Happy</div>
+            </div>
+            <!-- Festive Christmas Tree -->
+            <svg class="xmas-tree" viewBox="0 0 100 124" fill="none" aria-hidden="true">
+              <rect x="43" y="98" width="14" height="18" rx="3" fill="#8B4513"/>
+              <polygon points="50,18 18,56 82,56" fill="#1E7D3E"/>
+              <polygon points="50,38 14,80 86,80" fill="#186A34"/>
+              <polygon points="50,58 10,102 90,102" fill="#14582B"/>
+              <polygon points="50,3 54,13 65,13 56,19 59,29 50,23 41,29 44,19 35,13 46,13" fill="#FFD147"/>
+              <circle cx="42" cy="46" r="4.5" fill="#D62323"/>
+              <circle cx="60" cy="48" r="4" fill="#FFFFFF"/>
+              <circle cx="35" cy="70" r="4.5" fill="#FFFFFF"/>
+              <circle cx="54" cy="68" r="5" fill="#D62323"/>
+              <circle cx="68" cy="73" r="4" fill="#FFD147"/>
+              <circle cx="30" cy="92" r="5" fill="#D62323"/>
+              <circle cx="50" cy="90" r="4.5" fill="#FFD147"/>
+              <circle cx="71" cy="93" r="4.5" fill="#FFFFFF"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="title-banner">
+          <div class="baww-word">BawwWaaoDay!</div>
+          <div class="title-sub">Come celebrate birthday and Christmas with the goodest boy</div>
+        </div>
+      </header>
+
+      <!-- EVENT DETAILS (Date & Hover Location) -->
+      <section class="details-grid">
+        <div class="detail-card">
+          <div class="detail-label">When</div>
+          <div class="detail-value">25th Dec · Fri · 7 PM</div>
+        </div>
+
+        <div class="detail-card location-card" id="location-card" tabindex="0">
+          <div class="detail-label">Where</div>
+          <div class="detail-value">E177, Mahaveer Zephyr</div>
+          <span class="peek-link">Hover to see party vibes 📸</span>
+
+          <div class="location-popover" id="location-popover" role="dialog" aria-label="Home celebration photos">
+            <div class="popover-header">
+              <span>🎄 FOMO Guaranteed</span>
+              <button type="button" class="popover-close" id="popover-close">Close</button>
+            </div>
+            <div class="popover-grid">
+              <img class="home-photo" src="assets/home-1.jpg" alt="Joey in bandana by Christmas tree at home" />
+              <img class="home-photo" src="assets/home-2.jpg" alt="Home birthday snacks and fairy lights" />
+              <img class="home-photo" src="assets/home-3.jpg" alt="Friends celebrating in Santa hats at home" />
+            </div>
+            <div class="home-zoom" id="home-zoom">
+              <img id="home-zoom-img" src="" alt="Expanded home celebration photo" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM RSVP: Options on Left, Reactive Joey Photo on Right -->
+      <section class="rsvp-panel" aria-live="polite">
+        <div class="rsvp-controls">
+          <h2 class="rsvp-heading" id="rsvp-heading">Are you coming? <span class="dare-note">(Don't you dare say No)</span></h2>
+
+          <div class="rsvp-buttons" id="rsvp-buttons">
+            <button type="button" class="btn btn-yes" id="btn-yes">YES</button>
+            <button type="button" class="btn btn-no" id="btn-no" aria-disabled="true">NO</button>
+          </div>
+
+          <div class="status-line" id="status-line"></div>
+
+          <!-- Inline Same-Page Form (Only after clicking YES) -->
+          <form class="rsvp-form" id="rsvp-form">
+            <input class="field" id="guest-name" name="name" type="text" placeholder="Your Name (required)" required />
+            <input class="field" id="coming-with" name="comingWith" type="text" placeholder="Coming with (names, optional)" />
+            <input class="field" id="guest-note" name="note" type="text" placeholder="Note for Joey (optional)" />
+            <div class="form-actions">
+              <button type="button" class="btn-back" id="btn-back">← Back</button>
+              <button type="submit" class="btn-submit" id="btn-submit">Count Me In 🐾</button>
+            </div>
+          </form>
+
+          <div class="confirmed-card" id="confirmed-card"></div>
+        </div>
+
+        <!-- Reactive Joey Side Photo -->
+        <div class="joey-side-frame" id="joey-frame">
+          <img class="joey-side-img active" id="img-default" src="assets/joey-default.jpg" alt="Joey waiting for your RSVP" />
+          <img class="joey-side-img" id="img-bark" src="assets/joey-bark.jpg" alt="Joey barking because No is not allowed" />
+          <img class="joey-side-img" id="img-yes" src="assets/joey-yes.jpg" alt="Joey excited that you said Yes" />
+          <div class="reaction-chip" id="reaction-chip">Waiting for you 🎀</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW TO RECEIVE RSVPs IN SHEETS
+    // See HOSTING_AND_SHEETS_SETUP.md for the 2-minute setup guide.
+    // =========================================================================
+    const GOOGLE_SHEET_WEBAPP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+
+    const btnYes = document.getElementById("btn-yes");
+    const btnNo = document.getElementById("btn-no");
+    const btnBack = document.getElementById("btn-back");
+    const barkAudio = document.getElementById("bark-audio");
+    const rsvpButtons = document.getElementById("rsvp-buttons");
+    const rsvpHeading = document.getElementById("rsvp-heading");
+    const statusLine = document.getElementById("status-line");
+    const rsvpForm = document.getElementById("rsvp-form");
+    const btnSubmit = document.getElementById("btn-submit");
+    const confirmedCard = document.getElementById("confirmed-card");
+
+    const joeyFrame = document.getElementById("joey-frame");
+    const imgDefault = document.getElementById("img-default");
+    const imgBark = document.getElementById("img-bark");
+    const imgYes = document.getElementById("img-yes");
+    const reactionChip = document.getElementById("reaction-chip");
+
+    const locationCard = document.getElementById("location-card");
+    const popoverClose = document.getElementById("popover-close");
+    const homeZoom = document.getElementById("home-zoom");
+    const homeZoomImg = document.getElementById("home-zoom-img");
+
+    let hasAccepted = false;
+    let barkCooldown = 0;
+    let barkTimer = null;
+
+    function stopBark() {
+      if (barkTimer) {
+        clearTimeout(barkTimer);
+        barkTimer = null;
+      }
+      barkAudio.pause();
+      barkAudio.currentTime = 0;
+    }
+
+    function playBark() {
+      const nowMs = Date.now();
+      if (nowMs - barkCooldown < 350) return;
+      barkCooldown = nowMs;
+
+      try {
+        if (barkTimer) clearTimeout(barkTimer);
+        barkAudio.currentTime = 0;
+        const p = barkAudio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {});
+        }
+        barkTimer = setTimeout(stopBark, 2000);
+      } catch (_) {
+        // Ignore if browser blocks audio prior to first user interaction
+      }
+    }
+
+    function setJoeyReaction(mode) {
+      [imgDefault, imgBark, imgYes].forEach((el) => el.classList.remove("active"));
+      joeyFrame.classList.remove("barking");
+
+      if (mode === "bark") {
+        imgBark.classList.add("active");
+        void joeyFrame.offsetWidth;
+        joeyFrame.classList.add("barking");
+        reactionChip.textContent = "WOOF! Not allowed! 🔊";
+      } else if (mode === "yes") {
+        imgYes.classList.add("active");
+        reactionChip.textContent = "YAY! See you! 🎉";
+      } else {
+        imgDefault.classList.add("active");
+        reactionChip.textContent = "Waiting for you 🎀";
+      }
+    }
+
+    // Hovering, focusing, or trying to click NO -> Bark + sound, NO never selects
+    function handleNoAttempt(e) {
+      if (e) e.preventDefault();
+      if (hasAccepted) return;
+      btnNo.classList.add("bark-active");
+      setJoeyReaction("bark");
+      playBark();
+      statusLine.textContent = "You Rebel";
+    }
+
+    function resetFromNo() {
+      btnNo.classList.remove("bark-active");
+      if (!hasAccepted) {
+        setJoeyReaction("default");
+        statusLine.textContent = "";
+      }
+    }
+
+    btnNo.addEventListener("mouseenter", handleNoAttempt);
+    btnNo.addEventListener("focus", handleNoAttempt);
+    btnNo.addEventListener("click", handleNoAttempt);
+    btnNo.addEventListener("touchstart", handleNoAttempt, { passive: false });
+    btnNo.addEventListener("mouseleave", resetFromNo);
+    btnNo.addEventListener("blur", resetFromNo);
+
+    // Clicking YES -> Excited Joey photo + confetti + same-page RSVP form
+    btnYes.addEventListener("click", () => {
+      hasAccepted = true;
+      stopBark();
+      setJoeyReaction("yes");
+      rsvpButtons.style.display = "none";
+      statusLine.textContent = "";
+      rsvpHeading.textContent = "Yay! Who's coming?";
+      rsvpForm.classList.add("visible");
+      launchConfetti();
+    });
+
+    // Clicking Back -> Return to YES / NO options
+    btnBack.addEventListener("click", () => {
+      hasAccepted = false;
+      rsvpForm.classList.remove("visible");
+      rsvpButtons.style.display = "flex";
+      rsvpHeading.innerHTML = "Are you coming? <span class=\"dare-note\">(Don't you dare say No)</span>";
+      statusLine.textContent = "";
+      setJoeyReaction("default");
+    });
+
+    // Location hover + mobile tap preview (same-page only)
+    locationCard.addEventListener("click", (e) => {
+      if (e.target.closest(".location-popover")) return;
+      locationCard.classList.toggle("open");
+    });
+
+    popoverClose.addEventListener("click", (e) => {
+      e.stopPropagation();
+      locationCard.classList.remove("open");
+      homeZoom.classList.remove("active");
+    });
+
+    document.querySelectorAll(".home-photo").forEach((thumb) => {
+      thumb.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (homeZoom.classList.contains("active") && homeZoomImg.src === thumb.src) {
+          homeZoom.classList.remove("active");
+        } else {
+          homeZoomImg.src = thumb.src;
+          homeZoom.classList.add("active");
+        }
+      });
+    });
+
+    // Close popover if tapping outside on mobile
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#location-card")) {
+        locationCard.classList.remove("open");
+      }
+    });
+
+    // Submit RSVP directly to Google Sheets (same page, no redirect)
+    rsvpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guest-name").value.trim();
+      const comingWith = document.getElementById("coming-with").value.trim();
+      const note = document.getElementById("guest-note").value.trim();
+      if (!name) return;
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Sending to Joey...";
+
+      const isConfigured =
+        GOOGLE_SHEET_WEBAPP_URL &&
+        !GOOGLE_SHEET_WEBAPP_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL");
+
+      try {
+        if (isConfigured) {
+          const payload = new URLSearchParams({
+            timestamp: new Date().toISOString(),
+            name,
+            comingWith,
+            note
+          });
+          await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: payload
+          });
+        }
+
+        rsvpForm.classList.remove("visible");
+        rsvpHeading.textContent = "See you on Dec 25! 🎂";
+        const withText = comingWith ? ` (with ${escapeHtml(comingWith)})` : "";
+        confirmedCard.innerHTML =
+          `You're on Joey's VIP list, <strong>${escapeHtml(name)}</strong>${withText}!` +
+          `<br>Dec 25 · Fri · 7 PM @ E177, Mahaveer Zephyr`;
+        confirmedCard.classList.add("visible");
+        launchConfetti();
+      } catch (err) {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Retry RSVP 🐾";
+        statusLine.textContent = "Could not send right now—please try again!";
+      }
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    // Red & White Confetti
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#D62323", "#FFFFFF", "#FF6B6B", "#FFD8D8"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.35,
+        w: 8 + Math.random() * 6,
+        h: 5 + Math.random() * 6,
+        vy: 3.2 + Math.random() * 4.2,
+        vx: (Math.random() - 0.5) * 3.2,
+        rot: Math.random() * Math.PI,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.08;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (++frames < 125) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      tick();
+    }
+
+    // Gentle Falling Snowflakes across background
+    (function initSnow() {
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      let flakes = [];
+
+      function resizeSnow() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(75, Math.max(36, Math.floor(canvas.width / 18)));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.8 + Math.random() * 3.6,
+          vy: 0.7 + Math.random() * 1.4,
+          vx: (Math.random() - 0.5) * 0.6,
+          alpha: 0.45 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const f of flakes) {
+          f.phase += 0.015;
+          f.x += f.vx + Math.sin(f.phase) * 0.35;
+          f.y += f.vy;
+
+          if (f.y > canvas.height + 8) {
+            f.y = -8;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 8) f.x = -8;
+          if (f.x < -8) f.x = canvas.width + 8;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(drawSnow);
+      }
+
+      window.addEventListener("resize", resizeSnow);
+      resizeSnow();
+      drawSnow();
+    })();
+  </script>
+</body>
+</html>
