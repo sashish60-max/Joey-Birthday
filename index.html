@@ -775,7 +775,7 @@
     // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW TO RECEIVE RSVPs IN SHEETS
     // See HOSTING_AND_SHEETS_SETUP.md for the 2-minute setup guide.
     // =========================================================================
-    const GOOGLE_SHEET_WEBAPP_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE";
+    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby8pGAEkEgX0BDKXjkivszahKAVyphUmFUx5mPLpB3PlQodin6lCJhM9uazJR5sjSPO/exec";
 
     const btnYes = document.getElementById("btn-yes");
     const btnNo = document.getElementById("btn-no");
@@ -939,7 +939,7 @@
 
       const isConfigured =
         GOOGLE_SHEET_WEBAPP_URL &&
-        !GOOGLE_SHEET_WEBAPP_URL.includes("https://script.google.com/macros/s/AKfycby8pGAEkEgX0BDKXjkivszahKAVyphUmFUx5mPLpB3PlQodin6lCJhM9uazJR5sjSPO/exec");
+        !GOOGLE_SHEET_WEBAPP_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL");
 
       try {
         if (isConfigured) {
